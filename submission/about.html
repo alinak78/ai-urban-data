@@ -62,8 +62,8 @@ a:hover { text-decoration-thickness: 2px; }
 /* ---------- strip map (contents) ---------- */
 .strip { background: var(--rail); border-bottom: 1px solid var(--line); padding: 26px 0 22px; }
 .strip h2 { font-size: 15px; font-weight: 700; margin: 0 0 14px; color: var(--ink-2); }
-.strip ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(9, 1fr); position: relative; }
-.strip ol::before { content: ''; position: absolute; left: calc(100% / 18); right: calc(100% / 18); top: 11px; height: 6px; background: var(--ink); border-radius: 3px; }
+.strip ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, 1fr); position: relative; }
+.strip ol::before { content: ''; position: absolute; left: calc(100% / 16); right: calc(100% / 16); top: 11px; height: 6px; background: var(--ink); border-radius: 3px; }
 .strip li { position: relative; text-align: center; margin: 0; }
 .strip a { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 600; line-height: 1.25; padding: 0 2px; }
 .strip a::before { content: ''; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 5px solid var(--ink); position: relative; z-index: 1; }
@@ -242,7 +242,6 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     <h2 id="strip-title">Stops on this page</h2>
     <ol>
       <li><a href="#team">Team</a></li>
-      <li><a href="#demo">Demo</a></li>
       <li><a href="#data">Data</a></li>
       <li><a href="#calculation">Formula</a></li>
       <li><a href="#fields">Fields</a></li>
@@ -286,16 +285,8 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
   <p class="testing"><span class="bullet sm c-gray" aria-hidden="true">7</span><span><strong>Testing team:</strong> Team 7</span></p>
 </section>
 
-<section id="demo" aria-labelledby="demo-title">
-  <h2 class="stop" id="demo-title"><span class="bullet c-green" aria-hidden="true">2</span>See it in action</h2>
-  <video controls preload="metadata" aria-label="NYC Access app demonstration">
-    <source src="demo_urban.mp4" type="video/mp4">
-    Your browser can’t play this video. <a href="demo_urban.mp4">Download the demo video</a>.
-  </video>
-</section>
-
 <section id="data" aria-labelledby="data-title">
-  <h2 class="stop" id="data-title"><span class="bullet c-purple" aria-hidden="true">3</span>The data</h2>
+  <h2 class="stop" id="data-title"><span class="bullet c-purple" aria-hidden="true">2</span>The data</h2>
   <div class="clock" role="list" aria-label="Dataset at a glance">
     <div role="listitem"><b>84,474</b><span>monthly records</span></div>
     <div role="listitem"><b>702</b><span>elevators and escalators</span></div>
@@ -315,7 +306,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 </section>
 
 <section id="calculation" aria-labelledby="calc-title">
-  <h2 class="stop" id="calc-title"><span class="bullet c-blue" aria-hidden="true">4</span>How availability is calculated</h2>
+  <h2 class="stop" id="calc-title"><span class="bullet c-blue" aria-hidden="true">3</span>How availability is calculated</h2>
   <p class="formula"><span class="pill">Availability</span><span class="eq">=</span><span>hours available</span><span class="eq">÷</span><span>total reported hours</span></p>
   <div class="prose">
     <p>To combine records, for a station, a borough or a year, we add up the hours first and divide once. We never average percentages, so each elevator or escalator counts in proportion to its reported time.</p>
@@ -343,7 +334,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 </section>
 
 <section id="fields" aria-labelledby="fields-title">
-  <h2 class="stop" id="fields-title"><span class="bullet c-orange" aria-hidden="true">5</span>Dataset fields</h2>
+  <h2 class="stop" id="fields-title"><span class="bullet c-orange" aria-hidden="true">4</span>Dataset fields</h2>
   <p class="prose">The fields NYC Access uses. The <a href="https://data.ny.gov/d/rc78-7x78">source dataset page</a> has the MTA’s full data dictionary.</p>
   <div class="cap-scroll"><div class="table-scroll">
     <table>
@@ -383,7 +374,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 </section>
 
 <section id="how-it-works" aria-labelledby="how-title">
-  <h2 class="stop" id="how-title"><span class="bullet c-yellow" aria-hidden="true">6</span>How NYC Access works</h2>
+  <h2 class="stop" id="how-title"><span class="bullet c-yellow" aria-hidden="true">5</span>How NYC Access works</h2>
   <p class="prose">Data travels through three parts:</p>
   <ol class="parts" aria-label="Data path">
     <li>NY Open Data<small>Publishes the MTA datasets</small></li>
@@ -438,7 +429,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 </section>
 
 <section id="api" aria-labelledby="api-title">
-  <h2 class="stop" id="api-title"><span class="bullet c-brown" aria-hidden="true">7</span>API reference</h2>
+  <h2 class="stop" id="api-title"><span class="bullet c-brown" aria-hidden="true">6</span>API reference</h2>
   <p class="prose">Every endpoint returns JSON. Errors come back as <code>{"error": "…"}</code>; when a report fails validation, the response also lists which <code>fields</code> need fixing.</p>
   <div class="table-scroll">
     <table>
@@ -462,7 +453,7 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 </section>
 
 <section id="prompts" aria-labelledby="prompts-title">
-  <h2 class="stop" id="prompts-title"><span class="bullet c-lime" aria-hidden="true">8</span>Prompt spec</h2>
+  <h2 class="stop" id="prompts-title"><span class="bullet c-lime" aria-hidden="true">7</span>Prompt spec</h2>
   <p class="prose">We built NYC Access with an AI coding assistant. These prompts describe each part precisely enough to rebuild it: the data, the rules and how to check the result.</p>
 
 <details class="prompt" open>
@@ -522,7 +513,7 @@ numbers, a strip-map table of contents, countdown-clock style key numbers,
 and a vertical route diagram for the data lifecycle.
 
 Order: the team first (members, agentic and specification approaches,
-testing team), then the demo video, the data, how availability is
+testing team), then the data, how availability is
 calculated (with an interactive sample month), dataset fields, how NYC
 Access works (parts, lifecycle, report fields, deployment), API reference,
 this prompt spec, and sources.
@@ -535,7 +526,7 @@ an official MTA site. Works at 375px wide and with a keyboard.</pre>
 </section>
 
 <section id="resources" aria-labelledby="resources-title">
-  <h2 class="stop" id="resources-title"><span class="bullet c-gray" aria-hidden="true">9</span>Sources and questions</h2>
+  <h2 class="stop" id="resources-title"><span class="bullet c-gray" aria-hidden="true">8</span>Sources and questions</h2>
   <ul class="sources prose">
     <li><a href="https://data.ny.gov/Transportation/MTA-NYCT-Subway-Elevator-and-Escalator-Availabilit/rc78-7x78/about_data">Elevator and escalator dataset on NY Open Data</a> (overview and data dictionary)</li>
     <li><a href="https://data.ny.gov/api/views/rc78-7x78/rows.csv?accessType=DOWNLOAD">Download the dataset as CSV</a></li>
