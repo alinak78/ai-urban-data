@@ -7,110 +7,198 @@
 <title>About NYC Access · Group 4</title>
 <style>
 :root {
-  --bg: #fbfbf8;
-  --surface: #ffffff;
-  --text: #1f2d29;      /* 13.8:1 on --bg */
-  --text-2: #44544d;    /* 7.7:1 on --bg */
-  --line: #cfd6cf;
-  --line-soft: #e4e8e3;
-  --link: #22594a;      /* 7.8:1 on --bg */
-  --accent: #b4532a;    /* 4.8:1 on --bg, focus ring and small accents */
-  --ok: #2f6b4f;
-  --bad: #b4532a;
-  --code-bg: #eef1ec;
+  --ink: #111111;        /* 18.9:1 on white */
+  --ink-2: #3d3d3d;      /* 11:1 on white */
+  --paper: #ffffff;
+  --rail: #f2f2f0;
+  --line: #d4d4d0;
+  --sign: #111111;
+  --amber: #ffb31a;      /* 10.5:1 on --sign */
+  --link: #0039a6;       /* 9.8:1 on white */
+  --focus: #0039a6;
+  /* subway line colours; text colour chosen per bullet for >= 3:1 at large bold sizes */
+  --red: #ee352e; --green: #00933c; --purple: #b933ad; --blue: #0039a6;
+  --orange: #d9480f; --yellow: #fccc0a; --brown: #996633; --lime: #6cbe45; --gray: #808183;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 16px; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+html { scroll-behavior: smooth; scroll-padding-top: 12px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-.skip { position: absolute; left: 16px; top: -60px; background: var(--surface); padding: 10px 14px; border: 2px solid var(--text); z-index: 10; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.sign :focus-visible, .site-footer :focus-visible { outline-color: var(--yellow); }
+.skip { position: absolute; left: 16px; top: -60px; background: var(--paper); color: var(--ink); padding: 10px 14px; border: 2px solid var(--ink); z-index: 10; }
 .skip:focus { top: 12px; }
-.wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+.prose { max-width: 720px; }
 
-/* header */
-.site-header { border-bottom: 1px solid var(--line); background: var(--surface); }
-.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 28px; padding-top: 16px; padding-bottom: 16px; }
-.brand { font-size: 20px; font-weight: 700; color: var(--text); text-decoration: none; }
-.site-nav { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 16px; }
-.site-nav a { color: var(--text); text-decoration: none; padding: 4px 0; }
-.site-nav a:hover { text-decoration: underline; }
-.site-nav .app-link { font-weight: 600; color: var(--link); text-decoration: underline; }
+/* ---------- station sign (header + title) ---------- */
+.sign { background: var(--sign); color: #fff; }
+.sign .wrap { position: relative; }
+.sign-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; padding: 22px 0 18px; border-bottom: 1px solid #3a3a3a; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+.brandmark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 7px; background: #e7754c; color: #111; font-size: 20px; font-weight: 400; }
+.brand em { font-style: normal; color: #ff9e7a; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 16px; }
+.site-nav a { color: #fff; text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.site-nav a:hover { border-bottom-color: #fff; }
+.sign-body { padding: 44px 0 40px; }
+.sign-rule { height: 4px; background: #fff; width: 100%; margin-bottom: 22px; }
+.sign h1 { font-size: 54px; line-height: 1.05; letter-spacing: -1.5px; margin: 0 0 14px; font-weight: 700; }
+.sign .lead { font-size: 21px; line-height: 1.5; color: #fff; max-width: 760px; margin: 0 0 26px; }
+.sign .routes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.directions { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+.direction { display: inline-flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-size: 19px; font-weight: 700; }
+.direction .arrow { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #fff; color: #111; font-size: 22px; font-weight: 700; }
+.direction:hover span:last-child { text-decoration: underline; text-underline-offset: 4px; }
 
-/* text */
-main { padding: 40px 0 56px; }
-h1 { font-size: 38px; line-height: 1.2; margin: 0 0 16px; letter-spacing: -0.5px; }
-h2 { font-size: 28px; line-height: 1.25; margin: 0 0 16px; letter-spacing: -0.3px; }
-h3 { font-size: 20px; line-height: 1.35; margin: 32px 0 10px; }
+/* ---------- route bullets ---------- */
+.bullet { display: inline-grid; place-items: center; flex: none; width: 1.75em; height: 1.75em; border-radius: 50%; background: var(--c, var(--ink)); color: var(--t, #fff); font-weight: 700; font-size: 20px; line-height: 1; letter-spacing: -0.5px; }
+.bullet.sm { font-size: 17px; }
+.c-red { --c: var(--red); } .c-green { --c: var(--green); } .c-purple { --c: var(--purple); }
+.c-blue { --c: var(--blue); } .c-orange { --c: var(--orange); } .c-brown { --c: var(--brown); }
+.c-gray { --c: var(--gray); } .c-yellow { --c: var(--yellow); --t: #111; } .c-lime { --c: var(--lime); --t: #111; }
+
+/* ---------- strip map (contents) ---------- */
+.strip { background: var(--rail); border-bottom: 1px solid var(--line); padding: 26px 0 22px; }
+.strip h2 { font-size: 15px; font-weight: 700; margin: 0 0 14px; color: var(--ink-2); }
+.strip ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(9, 1fr); position: relative; }
+.strip ol::before { content: ''; position: absolute; left: calc(100% / 18); right: calc(100% / 18); top: 11px; height: 6px; background: var(--ink); border-radius: 3px; }
+.strip li { position: relative; text-align: center; margin: 0; }
+.strip a { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 600; line-height: 1.25; padding: 0 2px; }
+.strip a::before { content: ''; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: 5px solid var(--ink); position: relative; z-index: 1; }
+.strip a:hover { text-decoration: underline; }
+.strip a:hover::before { background: var(--amber); }
+
+/* ---------- sections ---------- */
+main { padding-bottom: 32px; }
+section { padding: 56px 0 8px; }
+section + section { border-top: 1px solid var(--line); margin-top: 40px; }
+h2.stop { display: flex; align-items: center; gap: 14px; font-size: 34px; line-height: 1.15; letter-spacing: -0.8px; margin: 0 0 18px; font-weight: 700; }
+h3 { font-size: 21px; line-height: 1.3; margin: 32px 0 10px; font-weight: 700; }
 p, ul, ol { margin: 0 0 16px; }
 li { margin-bottom: 6px; }
-.lead { font-size: 20px; line-height: 1.6; color: var(--text); }
-.muted { color: var(--text-2); }
-section { padding: 40px 0 8px; border-top: 1px solid var(--line); margin-top: 32px; }
-.intro { padding-top: 0; border-top: 0; margin-top: 0; }
-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.muted { color: var(--ink-2); }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; background: var(--rail); padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
 
-.note { border-left: 4px solid var(--accent); background: var(--surface); padding: 14px 18px; margin: 24px 0; }
-.note p:last-child { margin: 0; }
+.notice { display: flex; gap: 14px; align-items: flex-start; border: 3px solid var(--ink); padding: 14px 18px; margin: 28px 0 0; max-width: 760px; background: #fff; }
+.notice .bullet { font-size: 17px; }
+.notice p { margin: 0; }
 
-.contents { background: var(--surface); border: 1px solid var(--line); padding: 16px 20px 6px; margin: 28px 0 0; }
-.contents h2 { font-size: 18px; margin: 0 0 8px; }
-.contents ol { columns: 2; column-gap: 32px; padding-left: 22px; }
-.contents li { break-inside: avoid; }
+/* ---------- team ---------- */
+.team-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: 22px 0 10px; padding: 0; list-style: none; }
+.member { border: 2px solid var(--ink); border-radius: 10px; padding: 18px; margin: 0; background: #fff; }
+.member .bullet { font-size: 16px; width: 2.4em; height: 2.4em; margin-bottom: 12px; }
+.member h3 { margin: 0 0 6px; font-size: 20px; }
+.member .team-tag { display: inline-block; font-size: 15px; font-weight: 700; color: #fff; background: var(--ink); border-radius: 4px; padding: 2px 8px; margin-bottom: 8px; }
+.member p { margin: 0; font-size: 16px; color: var(--ink-2); }
+.approaches { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 24px 0 12px; }
+.approach { border-left: 10px solid var(--c); padding: 6px 0 6px 18px; }
+.approach h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; }
+.approach p { margin: 0 0 10px; }
+.testing { display: flex; align-items: center; gap: 12px; font-size: 18px; margin: 18px 0 0; }
 
-/* tables */
-.table-scroll { overflow-x: auto; margin: 16px 0 24px; border: 1px solid var(--line); background: var(--surface); }
-table { border-collapse: collapse; width: 100%; font-size: 16px; }
-caption { text-align: left; font-weight: 600; padding: 12px 14px 4px; }
-th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-top: 1px solid var(--line-soft); }
-thead th { border-top: 0; border-bottom: 2px solid var(--line); font-weight: 650; background: #f4f6f2; }
-tbody th { font-weight: 600; }
+/* ---------- countdown clock ---------- */
+.clock { background: var(--sign); color: #fff; border-radius: 10px; padding: 8px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 24px 0 26px; }
+.clock div { background: #1d1d1d; border-radius: 6px; padding: 16px 18px; }
+.clock b { display: block; font-size: 34px; line-height: 1.1; color: var(--amber); font-variant-numeric: tabular-nums; letter-spacing: -0.5px; }
+.clock span { display: block; font-size: 16px; margin-top: 6px; }
+
+/* ---------- tables ---------- */
+.table-scroll { overflow-x: auto; margin: 16px 0 24px; border: 2px solid var(--ink); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 16px; background: #fff; }
+caption { text-align: left; font-weight: 700; font-size: 18px; padding: 0 0 10px; }
+.cap-scroll { margin-top: 24px; }
+th, td { text-align: left; vertical-align: top; padding: 11px 14px; border-top: 1px solid var(--line); }
+thead th { border-top: 0; background: var(--sign); color: #fff; font-weight: 700; }
+tbody th { font-weight: 700; }
 .endpoint { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; white-space: nowrap; }
-.method { display: inline-block; min-width: 4.2em; font-weight: 700; }
+.method { display: inline-block; min-width: 68px; text-align: center; border-radius: 4px; padding: 2px 6px; margin-right: 10px; font: 700 13px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #fff; background: var(--green); }
+.method.post { background: var(--orange); }
+.method.put { background: var(--blue); }
+.method.del { background: #c4161c; }
 
-.formula { font-size: 19px; background: var(--surface); border: 1px solid var(--line); padding: 16px 20px; margin: 16px 0 20px; }
-
-/* sample month */
-.lab { background: var(--surface); border: 1px solid var(--line); padding: 20px; margin: 20px 0 8px; }
-.lab h3 { margin-top: 0; }
-.lab label { display: block; font-weight: 600; margin-bottom: 6px; }
-.lab input[type=range] { width: 100%; max-width: 420px; accent-color: var(--ok); }
-.lab-results { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 14px 0; }
-.lab-results b { font-size: 24px; display: block; }
-.days { display: grid; grid-template-columns: repeat(30, 1fr); gap: 2px; margin: 8px 0; max-width: 600px; }
-.day { height: 18px; background: var(--ok); }
-.day.out { background: repeating-linear-gradient(45deg, var(--bad) 0 4px, #d98a68 4px 8px); }
-.day.part { background: linear-gradient(90deg, var(--ok) 50%, var(--bad) 50%); }
-.key { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; color: var(--text-2); }
-.key span::before { content: ''; display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-right: 6px; background: var(--ok); }
+/* ---------- formula + sample month ---------- */
+.formula { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; font-size: 21px; font-weight: 700; margin: 8px 0 22px; }
+.formula .eq { color: var(--ink-2); font-weight: 400; }
+.formula .pill { border: 3px solid var(--ink); border-radius: 999px; padding: 4px 16px; }
+.lab { border: 2px solid var(--ink); border-radius: 10px; padding: 22px; margin: 24px 0 8px; }
+.lab h3 { margin-top: 0; display: flex; align-items: center; gap: 10px; }
+.lab label { display: block; font-weight: 700; margin-bottom: 6px; }
+.lab input[type=range] { width: 100%; max-width: 440px; accent-color: var(--blue); }
+.lab-results { display: flex; flex-wrap: wrap; gap: 8px 36px; margin: 16px 0; }
+.lab-results b { display: block; font-size: 30px; line-height: 1.1; }
+.days { display: grid; grid-template-columns: repeat(30, 1fr); gap: 3px; margin: 8px 0; max-width: 640px; }
+.day { height: 20px; border-radius: 3px; background: var(--green); }
+.day.out { background: repeating-linear-gradient(45deg, #c4161c 0 4px, #e86a5c 4px 8px); }
+.day.part { background: linear-gradient(90deg, var(--green) 50%, #c4161c 50%); }
+.key { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 16px; color: var(--ink-2); }
+.key span::before { content: ''; display: inline-block; width: 15px; height: 15px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; background: var(--green); }
+.key .k-out::before { background: repeating-linear-gradient(45deg, #c4161c 0 4px, #e86a5c 4px 8px); }
 .key .plain::before { display: none; }
-.key .k-out::before { background: repeating-linear-gradient(45deg, var(--bad) 0 4px, #d98a68 4px 8px); }
-.lab button { font: inherit; font-size: 16px; padding: 8px 14px; border: 1px solid var(--text); background: var(--surface); color: var(--text); cursor: pointer; margin-right: 8px; }
-.lab button:hover { background: var(--code-bg); }
+.btn { font: inherit; font-size: 16px; font-weight: 700; padding: 9px 16px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; }
+.btn:hover { background: var(--rail); }
 
-/* prompts and faq */
-details { border: 1px solid var(--line); background: var(--surface); margin: 12px 0; }
-summary { cursor: pointer; padding: 14px 18px; font-weight: 600; }
-details[open] summary { border-bottom: 1px solid var(--line-soft); }
+/* ---------- route diagram (how it works) ---------- */
+.parts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 20px 0 30px; padding: 0; list-style: none; }
+.parts li { margin: 0; background: var(--sign); color: #fff; border-radius: 6px; padding: 12px 16px; font-weight: 700; font-size: 17px; line-height: 1.3; }
+.parts li small { display: block; font-weight: 400; font-size: 15px; color: #e6e6e6; margin-top: 2px; }
+.parts .to { background: none; color: var(--ink); padding: 0 2px; font-size: 26px; }
+.route { list-style: none; margin: 8px 0 24px; padding: 0; position: relative; }
+.route::before { content: ''; position: absolute; left: 15px; top: 16px; bottom: 16px; width: 8px; background: var(--c, var(--yellow)); border-radius: 4px; }
+.route > li { position: relative; padding: 0 0 26px 62px; margin: 0; }
+.route > li:last-child { padding-bottom: 0; }
+.route > li::before { content: ''; position: absolute; left: 4px; top: 2px; width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 6px solid var(--ink); box-sizing: border-box; }
+.route h3 { margin: 0 0 8px; }
+.route p { max-width: 720px; }
+
+/* ---------- prompts + faq ---------- */
+details { border: 2px solid var(--ink); border-radius: 8px; margin: 12px 0; overflow: hidden; }
+summary { cursor: pointer; padding: 13px 18px; font-weight: 700; font-size: 18px; display: flex; align-items: center; gap: 12px; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '+'; margin-left: auto; font-size: 26px; font-weight: 400; line-height: 1; }
+details[open] summary::after { content: '−'; }
+details.prompt summary { background: var(--sign); color: #fff; }
 details > *:not(summary) { margin: 14px 18px; }
-pre { font: 15px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--code-bg); padding: 14px 16px; margin: 14px 18px 18px; }
+pre { font: 15px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--rail); padding: 14px 16px; margin: 16px 18px 18px; border-radius: 6px; }
 
-video { display: block; width: 100%; height: auto; background: #1f2d29; margin: 12px 0 8px; }
+video { display: block; width: 100%; height: auto; background: #111; border-radius: 10px; margin: 12px 0 8px; }
 
-.site-footer { border-top: 1px solid var(--line); background: var(--surface); padding: 24px 0 32px; font-size: 16px; color: var(--text-2); }
-.site-footer p { margin: 0 0 8px; }
+.sources { display: grid; gap: 10px; padding: 0; list-style: none; margin: 16px 0 28px; }
+.sources li { margin: 0; }
 
-@media (max-width: 640px) {
+/* ---------- footer ---------- */
+.site-footer { background: var(--sign); color: #fff; margin-top: 56px; }
+.site-footer .wrap { padding-top: 28px; padding-bottom: 32px; border-top: 4px solid #fff; }
+.site-footer p { margin: 0 0 8px; font-size: 16px; }
+.site-footer a { color: #fff; }
+
+@media (max-width: 860px) {
+  .strip ol { grid-template-columns: 1fr 1fr 1fr; row-gap: 18px; }
+  .strip ol::before { display: none; }
+  .strip a { flex-direction: row; justify-content: flex-start; text-align: left; }
+  .strip a::before { width: 22px; height: 22px; border-width: 4px; flex: none; }
+  .clock { grid-template-columns: 1fr 1fr; }
+  .approaches { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 600px) {
   body { font-size: 16px; }
-  h1 { font-size: 30px; }
-  h2 { font-size: 24px; }
-  .lead { font-size: 18px; }
   .wrap { padding: 0 16px; }
-  .contents ol { columns: 1; }
+  .sign-body { padding: 32px 0 30px; }
+  .sign h1 { font-size: 38px; letter-spacing: -1px; }
+  .sign .lead { font-size: 18px; }
+  .strip ol { grid-template-columns: 1fr 1fr; }
+  .team-grid { grid-template-columns: 1fr 1fr; }
+  h2.stop { font-size: 27px; gap: 12px; }
+  .bullet { font-size: 17px; }
+  .clock b { font-size: 27px; }
+  .formula { font-size: 18px; }
   table { font-size: 15px; }
-  .endpoint { white-space: normal; }
   th, td { padding: 9px 10px; }
+  .endpoint { white-space: normal; }
+  .method { display: block; width: max-content; margin: 0 0 4px; }
+  .route > li { padding-left: 52px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -118,70 +206,84 @@ video { display: block; width: 100%; height: auto; background: #1f2d29; margin: 
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header">
+<header class="sign">
   <div class="wrap">
-    <a class="brand" href="./">NYC Access</a>
-    <nav class="site-nav" aria-label="About page sections">
-      <a href="#team">Team</a>
-      <a href="#data">Data</a>
-      <a href="#how-it-works">How it works</a>
-      <a href="#api">API</a>
-      <a href="#prompts">Prompts</a>
-      <a class="app-link" href="./">Open the app</a>
-    </nav>
+    <div class="sign-top">
+      <a class="brand" href="./"><span class="brandmark" aria-hidden="true">↗</span><span>NYC<em>access</em></span></a>
+      <nav class="site-nav" aria-label="About page sections">
+        <a href="#team">Team</a>
+        <a href="#data">Data</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#api">API</a>
+        <a href="#prompts">Prompts</a>
+      </nav>
+    </div>
+    <div class="sign-body">
+      <div class="sign-rule" aria-hidden="true"></div>
+      <h1>About NYC Access</h1>
+      <p class="lead">How reliable are the subway’s elevators and escalators? NYC Access maps 11 years of MTA records, station by station, and lets riders report problems they run into.</p>
+      <div class="routes" aria-hidden="true">
+        <span class="bullet c-red">1</span><span class="bullet c-green">4</span><span class="bullet c-purple">7</span><span class="bullet c-blue">A</span><span class="bullet c-orange">B</span><span class="bullet c-yellow">N</span><span class="bullet c-brown">J</span><span class="bullet c-lime">G</span><span class="bullet c-gray">L</span>
+      </div>
+      <div class="directions">
+        <a class="direction" href="#team"><span class="arrow" aria-hidden="true">↓</span><span>Meet Group 4</span></a>
+        <a class="direction" href="./"><span class="arrow" aria-hidden="true">→</span><span>Open the app</span></a>
+      </div>
+    </div>
   </div>
 </header>
 
+<nav class="strip" aria-labelledby="strip-title">
+  <div class="wrap">
+    <h2 id="strip-title">Stops on this page</h2>
+    <ol>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#demo">Demo</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#calculation">Formula</a></li>
+      <li><a href="#fields">Fields</a></li>
+      <li><a href="#how-it-works">How it works</a></li>
+      <li><a href="#api">API</a></li>
+      <li><a href="#prompts">Prompts</a></li>
+      <li><a href="#resources">Sources</a></li>
+    </ol>
+  </div>
+</nav>
+
 <main id="main" class="wrap">
 
-<section class="intro" aria-labelledby="page-title">
-  <h1 id="page-title">About NYC Access</h1>
-  <p class="lead">NYC Access shows how reliable New York City subway elevators and escalators have been, station by station and month by month, using public MTA data. Riders can also report problems they notice and see what others have reported.</p>
-  <p>We built it as Group 4’s final project for <em>AI for Urban Data</em>. This page introduces the team, explains the data and how we calculate availability, and documents how the app is built.</p>
-  <div class="note">
-    <p><strong>Monthly history, not live status.</strong> These are monthly performance records. For current outages, check the <a href="https://www.mta.info/elevator-escalator-status">MTA elevator and escalator status page</a>. NYC Access is an independent project, not an official MTA website.</p>
-  </div>
-  <nav class="contents" aria-labelledby="contents-title">
-    <h2 id="contents-title">On this page</h2>
-    <ol>
-      <li><a href="#team">The team</a></li>
-      <li><a href="#demo">App demo</a></li>
-      <li><a href="#data">The data</a></li>
-      <li><a href="#calculation">How availability is calculated</a></li>
-      <li><a href="#fields">Dataset fields</a></li>
-      <li><a href="#how-it-works">How NYC Access works</a></li>
-      <li><a href="#api">API reference</a></li>
-      <li><a href="#prompts">Prompt spec</a></li>
-      <li><a href="#resources">Sources and questions</a></li>
-    </ol>
-  </nav>
-</section>
+<div class="notice" role="note">
+  <span class="bullet c-yellow" aria-hidden="true">!</span>
+  <p><strong>Monthly history, not live status.</strong> For outages right now, check the <a href="https://www.mta.info/elevator-escalator-status">MTA elevator and escalator status page</a>. NYC Access is an independent student project, not an official MTA website.</p>
+</div>
 
 <section id="team" aria-labelledby="team-title">
-  <h2 id="team-title">The team</h2>
-  <p>Group 4 has five members in two teams. The <strong>agentic team</strong> built the app with an AI coding assistant. The <strong>specification team</strong> defined what the app should do and how its data should be read.</p>
-  <div class="table-scroll">
-    <table>
-      <thead><tr><th scope="col">Member</th><th scope="col">Team</th><th scope="col">Responsibility</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Vicky Wang</th><td>Agentic</td><td>Front-end implementation and app interactions</td></tr>
-        <tr><th scope="row">Alina Kapanova</th><td>Agentic</td><td>Backend implementation and data integration</td></tr>
-        <tr><th scope="row">Fiona Wang</th><td>Specification</td><td>Project requirements and user experience specifications</td></tr>
-        <tr><th scope="row">Linlin Nie</th><td>Specification</td><td>Data methodology and lifecycle specifications</td></tr>
-        <tr><th scope="row">Sara Wang</th><td>Specification</td><td>Documentation and presentation specifications</td></tr>
-      </tbody>
-    </table>
+  <h2 class="stop" id="team-title"><span class="bullet c-red" aria-hidden="true">1</span>The team</h2>
+  <div class="prose">
+    <p>We are Group 4 in <em>AI for Urban Data</em>. Five of us worked on two lines: the <strong>agentic team</strong> built the app with an AI coding assistant, and the <strong>specification team</strong> defined what it should do and how its data should be read.</p>
   </div>
-  <p><strong>Testing team:</strong> Team 7.</p>
-
-  <h3>How the two teams worked</h3>
-  <p><strong>Agentic approach.</strong> Vicky and Alina used an AI coding assistant to build and refine the single-file front end and the Python backend: the interactive map and reports, the MTA data pipeline, the API endpoints and SQLite storage. The <a href="#prompts">prompt spec</a> records what we asked for and how we checked the results.</p>
-  <p><strong>Specification approach.</strong> Fiona, Linlin and Sara defined the user needs, data fields, calculations and expected behavior. They also set how results should be read: availability is weighted by reported hours, MTA records are monthly, and community reports are unverified. The <a href="#how-it-works">data lifecycle</a> and <a href="#fields">dataset fields</a> sections document these decisions.</p>
+  <ul class="team-grid">
+    <li class="member"><span class="bullet c-blue" aria-hidden="true">VW</span><h3>Vicky Wang</h3><span class="team-tag">Agentic</span><p>Front-end implementation and app interactions</p></li>
+    <li class="member"><span class="bullet c-blue" aria-hidden="true">AK</span><h3>Alina Kapanova</h3><span class="team-tag">Agentic</span><p>Backend implementation and data integration</p></li>
+    <li class="member"><span class="bullet c-green" aria-hidden="true">FW</span><h3>Fiona Wang</h3><span class="team-tag">Specification</span><p>Project requirements and user experience specifications</p></li>
+    <li class="member"><span class="bullet c-green" aria-hidden="true">LN</span><h3>Linlin Nie</h3><span class="team-tag">Specification</span><p>Data methodology and lifecycle specifications</p></li>
+    <li class="member"><span class="bullet c-green" aria-hidden="true">SW</span><h3>Sara Wang</h3><span class="team-tag">Specification</span><p>Documentation and presentation specifications</p></li>
+  </ul>
+  <div class="approaches">
+    <div class="approach" style="--c: var(--blue)">
+      <h3><span class="bullet sm c-blue" aria-hidden="true">A</span>Agentic approach</h3>
+      <p>Vicky and Alina used an AI coding assistant to build and refine the single-file front end and the Python backend: the interactive map and reports, the MTA data pipeline, the API and SQLite storage. The <a href="#prompts">prompt spec</a> records what we asked for and how we checked it.</p>
+    </div>
+    <div class="approach" style="--c: var(--green)">
+      <h3><span class="bullet sm c-green" aria-hidden="true">S</span>Specification approach</h3>
+      <p>Fiona, Linlin and Sara defined the user needs, data fields, calculations and expected behavior, and how results should be read: availability is weighted by hours, records are monthly, and community reports are unverified. See <a href="#how-it-works">how it works</a> and the <a href="#fields">dataset fields</a>.</p>
+    </div>
+  </div>
+  <p class="testing"><span class="bullet sm c-gray" aria-hidden="true">7</span><span><strong>Testing team:</strong> Team 7</span></p>
 </section>
 
 <section id="demo" aria-labelledby="demo-title">
-  <h2 id="demo-title">App demo</h2>
-  <p>A short walkthrough of NYC Access.</p>
+  <h2 class="stop" id="demo-title"><span class="bullet c-green" aria-hidden="true">2</span>See it in action</h2>
   <video controls preload="metadata" aria-label="NYC Access app demonstration">
     <source src="demo_urban.mp4" type="video/mp4">
     Your browser can’t play this video. <a href="demo_urban.mp4">Download the demo video</a>.
@@ -189,43 +291,40 @@ video { display: block; width: 100%; height: auto; background: #1f2d29; margin: 
 </section>
 
 <section id="data" aria-labelledby="data-title">
-  <h2 id="data-title">The data</h2>
-  <p>Elevators and escalators connect the street, the station and the platform. For many riders, an accessible trip depends on them working.</p>
-  <p>NYC Access uses the <a href="https://data.ny.gov/d/rc78-7x78">MTA NYCT Subway Elevator and Escalator Availability</a> dataset from New York State Open Data. Each record is <strong>one elevator or escalator in one month</strong>, with its station, borough, hours available, total hours, outages and entrapments. Station locations, lines and ADA status come from the <a href="https://data.ny.gov/d/39hk-dx4f">MTA Subway Stations</a> dataset.</p>
-  <div class="table-scroll">
-    <table>
-      <caption>Dataset at a glance</caption>
-      <tbody>
-        <tr><th scope="row">Published by</th><td>MTA New York City Transit, through New York State Open Data</td></tr>
-        <tr><th scope="row">Time coverage</th><td>January 2015 to October 2026 (as of November 2026)</td></tr>
-        <tr><th scope="row">Updated</th><td>Monthly</td></tr>
-        <tr><th scope="row">Size</th><td>84,474 records · 702 elevators and escalators · 152 station complexes</td></tr>
-        <tr><th scope="row">Level of detail</th><td>One piece of equipment per month</td></tr>
-      </tbody>
-    </table>
+  <h2 class="stop" id="data-title"><span class="bullet c-purple" aria-hidden="true">3</span>The data</h2>
+  <div class="clock" role="list" aria-label="Dataset at a glance">
+    <div role="listitem"><b>84,474</b><span>monthly records</span></div>
+    <div role="listitem"><b>702</b><span>elevators and escalators</span></div>
+    <div role="listitem"><b>152</b><span>station complexes</span></div>
+    <div role="listitem"><b>2015–2026</b><span>Jan 2015 to Oct 2026</span></div>
   </div>
-  <h3>What’s measured</h3>
-  <ul>
-    <li><strong>Availability</strong> for elevators and escalators: the share of reported hours the equipment was working, for the full 24 hours and for the AM and PM peaks.</li>
-    <li><strong>Outages</strong>, split into scheduled and unscheduled.</li>
-    <li><strong>Entrapments</strong>: people trapped in an elevator.</li>
-  </ul>
+  <div class="prose">
+    <p>Elevators and escalators connect the street, the station and the platform. For many riders, an accessible trip depends on them working.</p>
+    <p>NYC Access uses the <a href="https://data.ny.gov/d/rc78-7x78">MTA NYCT Subway Elevator and Escalator Availability</a> dataset, published monthly by MTA New York City Transit on New York State Open Data. Each record is <strong>one elevator or escalator in one month</strong>. Station locations, lines and ADA status come from the <a href="https://data.ny.gov/d/39hk-dx4f">MTA Subway Stations</a> dataset.</p>
+    <h3>What’s measured</h3>
+    <ul>
+      <li><strong>Availability</strong>: the share of reported hours the equipment was working, for the full day and for the AM and PM rush.</li>
+      <li><strong>Outages</strong>, split into scheduled (planned) and unscheduled (breakdowns).</li>
+      <li><strong>Entrapments</strong>: people trapped in an elevator.</li>
+    </ul>
+  </div>
 </section>
 
 <section id="calculation" aria-labelledby="calc-title">
-  <h2 id="calc-title">How availability is calculated</h2>
-  <p class="formula"><strong>Availability</strong> = hours available ÷ total reported hours</p>
-  <p>To combine several records, for a station, a borough or a year, we add up the hours first and divide once. We never average percentages, so each elevator or escalator counts in proportion to its reported time.</p>
-  <ul>
-    <li>Records with missing or zero total hours (2,588 records, mostly long capital outages) are left out of availability. The equipment still counts as monitored, and its outages are still counted.</li>
-    <li>Duplicate and invalid rows are removed, and available hours are capped at the total.</li>
-    <li>Availability and outage counts answer different questions. One long outage can lower availability more than several short ones.</li>
-    <li>One elevator’s availability doesn’t tell you whether a whole station or trip is accessible.</li>
-  </ul>
-
+  <h2 class="stop" id="calc-title"><span class="bullet c-blue" aria-hidden="true">4</span>How availability is calculated</h2>
+  <p class="formula"><span class="pill">Availability</span><span class="eq">=</span><span>hours available</span><span class="eq">÷</span><span>total reported hours</span></p>
+  <div class="prose">
+    <p>To combine records, for a station, a borough or a year, we add up the hours first and divide once. We never average percentages, so each elevator or escalator counts in proportion to its reported time.</p>
+    <ul>
+      <li>Records with missing or zero total hours (2,588, mostly long capital outages) are left out of availability. The equipment still counts as monitored, and its outages still count.</li>
+      <li>Duplicate and invalid rows are removed, and available hours are capped at the total.</li>
+      <li>Availability and outage counts answer different questions. One long outage can lower availability more than several short ones.</li>
+      <li>One elevator’s availability doesn’t tell you whether a whole station or trip is accessible.</li>
+    </ul>
+  </div>
   <div class="lab" aria-labelledby="lab-title">
-    <h3 id="lab-title">Try it: a sample month</h3>
-    <p>A made-up 30-day month (720 hours) for one elevator. An outage starts on day 6. Change how long it lasts to see the effect on availability. These are sample numbers, not MTA records.</p>
+    <h3 id="lab-title"><span class="bullet sm c-blue" aria-hidden="true">?</span>Try it: a sample month</h3>
+    <p class="prose">A made-up 30-day month (720 hours) for one elevator. An outage starts on day 6. Change how long it lasts to see the effect on availability. These are sample numbers, not MTA records.</p>
     <label for="downtime">Outage length: <output id="downtime-value" for="downtime">36 hours</output></label>
     <input id="downtime" type="range" min="0" max="240" step="6" value="36">
     <div class="lab-results" role="status" aria-live="polite">
@@ -235,43 +334,40 @@ video { display: block; width: 100%; height: auto; background: #1f2d29; margin: 
     </div>
     <div class="days" id="sim-days" role="img" aria-label="Sample month"></div>
     <div class="key"><span>Working</span><span class="k-out">Outage</span><span class="plain">Each block is one day</span></div>
-    <p style="margin:14px 0 0"><button type="button" id="sim-reset">Reset to 36 hours</button></p>
+    <p style="margin:16px 0 0"><button type="button" class="btn" id="sim-reset">Reset to 36 hours</button></p>
   </div>
 </section>
 
 <section id="fields" aria-labelledby="fields-title">
-  <h2 id="fields-title">Dataset fields</h2>
-  <p>The fields NYC Access uses. The <a href="https://data.ny.gov/d/rc78-7x78">source dataset page</a> has the MTA’s full data dictionary.</p>
-  <div class="table-scroll">
+  <h2 class="stop" id="fields-title"><span class="bullet c-orange" aria-hidden="true">5</span>Dataset fields</h2>
+  <p class="prose">The fields NYC Access uses. The <a href="https://data.ny.gov/d/rc78-7x78">source dataset page</a> has the MTA’s full data dictionary.</p>
+  <div class="cap-scroll"><div class="table-scroll">
     <table>
-      <caption>Record details</caption>
-      <thead><tr><th scope="col">Field</th><th scope="col">What it tells you</th></tr></thead>
+      <thead><tr><th scope="col" colspan="2">Record details</th></tr></thead>
       <tbody>
         <tr><th scope="row">Month</th><td>The reporting month</td></tr>
         <tr><th scope="row">Borough</th><td>The borough the equipment is in</td></tr>
         <tr><th scope="row">Equipment Type</th><td>Elevator or escalator</td></tr>
         <tr><th scope="row">Equipment Code</th><td>The ID of one piece of equipment, e.g. EL229</td></tr>
-        <tr><th scope="row">Station / Station Complex</th><td>Station names and IDs for the equipment</td></tr>
+        <tr><th scope="row">Station / Station Complex</th><td>Station names and IDs</td></tr>
         <tr><th scope="row">Managed By</th><td>Who maintains the equipment</td></tr>
       </tbody>
     </table>
-  </div>
+  </div></div>
   <div class="table-scroll">
     <table>
-      <caption>Availability</caption>
-      <thead><tr><th scope="col">Field</th><th scope="col">What it tells you</th></tr></thead>
+      <thead><tr><th scope="col" colspan="2">Availability</th></tr></thead>
       <tbody>
         <tr><th scope="row">24-Hour Hours Available</th><td>Hours the equipment was working in the month</td></tr>
         <tr><th scope="row">24-Hour Total Hours</th><td>Total reported hours for the month</td></tr>
         <tr><th scope="row">24-Hour Availability</th><td>Hours available ÷ total hours, as reported by the MTA</td></tr>
-        <tr><th scope="row">AM / PM Peak Availability</th><td>The same measure for the morning and evening rush, with their own hour fields</td></tr>
+        <tr><th scope="row">AM / PM Peak Availability</th><td>The same measure for the morning and evening rush</td></tr>
       </tbody>
     </table>
   </div>
   <div class="table-scroll">
     <table>
-      <caption>Outages</caption>
-      <thead><tr><th scope="col">Field</th><th scope="col">What it tells you</th></tr></thead>
+      <thead><tr><th scope="col" colspan="2">Outages</th></tr></thead>
       <tbody>
         <tr><th scope="row">Total Outages</th><td>All reported outages</td></tr>
         <tr><th scope="row">Scheduled Outages</th><td>Planned outages, such as maintenance</td></tr>
@@ -283,32 +379,30 @@ video { display: block; width: 100%; height: auto; background: #1f2d29; margin: 
 </section>
 
 <section id="how-it-works" aria-labelledby="how-title">
-  <h2 id="how-title">How NYC Access works</h2>
-  <p>NYC Access has three parts. Data moves from top to bottom:</p>
-  <div class="table-scroll">
-    <table>
-      <thead><tr><th scope="col">Part</th><th scope="col">Runs on</th><th scope="col">What it does</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">NY Open Data</th><td>State servers</td><td>Publishes the two MTA datasets</td></tr>
-        <tr><th scope="row"><code>api.py</code> (backend)</th><td>Course server</td><td>Downloads, checks and summarizes the MTA data. Stores community reports in SQLite. Serves the app and a JSON API.</td></tr>
-        <tr><th scope="row"><code>nyc-access.html</code> (front end)</th><td>Your browser</td><td>The map, Compare, Trends and Community Reports pages. Calculates availability for whatever you filter.</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <p>The assignment asks for the full lifecycle of real data. Here is how NYC Access covers each stage.</p>
-
-  <h3>1. Structure and collection</h3>
-  <p>The backend downloads both datasets from NY Open Data, 50,000 rows at a time, keeping only the 14 fields it needs. It checks every row for a valid month, a known equipment type and a station ID. It drops duplicates and joins each elevator or escalator to its station location (185 of 185 stations match). The result is a table of hours and outages for each <strong>station × equipment type × month</strong>.</p>
-
-  <h3>2. Submission, storage and updating</h3>
-  <p>On the Community Reports page, riders submit problems they notice. Each report goes to the backend, which checks it again and saves it in a SQLite database. <strong>Everyone sees the same list.</strong></p>
-  <p>Each browser gets a random report key, and the server keeps only a scrambled (hashed) copy of it. Only the browser that wrote a report can edit it, change its status or delete it. To prevent spam, a connection can submit at most 20 reports every 10 minutes.</p>
-  <p>The MTA data updates itself. The backend rebuilds its tables every 6 hours and keeps serving the previous copy while it does.</p>
-
-  <h3>3. Retrieval and analysis</h3>
-  <p>When the app opens, it downloads the summary table from the backend once (about 126 KB compressed). After that, every filter, timeline step and comparison is calculated in the browser. Details for a station load only when you open it.</p>
-  <p>If the backend can’t be reached, the app uses a saved copy of the data built into the HTML file and labels it “server offline”. Reports are then saved in that browser only.</p>
+  <h2 class="stop" id="how-title"><span class="bullet c-yellow" aria-hidden="true">6</span>How NYC Access works</h2>
+  <p class="prose">Data travels through three parts:</p>
+  <ol class="parts" aria-label="Data path">
+    <li>NY Open Data<small>Publishes the MTA datasets</small></li>
+    <li class="to" aria-hidden="true">→</li>
+    <li><code style="background:none;color:inherit;padding:0">api.py</code><small>Backend on the course server</small></li>
+    <li class="to" aria-hidden="true">→</li>
+    <li>nyc-access.html<small>The app in your browser</small></li>
+  </ol>
+  <p class="prose">The assignment asks for the full lifecycle of real data. NYC Access covers it in three stops:</p>
+  <ol class="route" style="--c: var(--yellow)">
+    <li>
+      <h3>1 · Structure and collection</h3>
+      <p>The backend downloads both datasets, 50,000 rows at a time, keeping only the 14 fields it needs. It checks every row for a valid month, equipment type and station ID, drops duplicates, and joins each unit to its station (185 of 185 stations match). The result: hours and outages for each <strong>station × equipment type × month</strong>, rebuilt every 6 hours.</p>
+    </li>
+    <li>
+      <h3>2 · Submission, storage and updating</h3>
+      <p>On the Community Reports page, riders submit problems they notice. The backend checks each report again and saves it in a SQLite database, so <strong>everyone sees the same list</strong>. Each browser gets a random report key, and the server keeps only a hashed copy. Only the browser that wrote a report can edit, update or delete it. A connection can submit at most 20 reports every 10 minutes.</p>
+    </li>
+    <li>
+      <h3>3 · Retrieval and analysis</h3>
+      <p>When the app opens, it downloads the summary once (about 126 KB compressed). Every filter, timeline step and comparison is then calculated in the browser. Station details load when you open a station. If the backend is unreachable, the app uses a saved copy built into the HTML and says “server offline”.</p>
+    </li>
+  </ol>
 
   <h3>Community report fields</h3>
   <div class="table-scroll">
@@ -327,48 +421,48 @@ video { display: block; width: 100%; height: auto; background: #1f2d29; margin: 
       </tbody>
     </table>
   </div>
-  <p class="muted">Reports are unverified. They are never sent to the MTA and never mixed with MTA outage counts.</p>
+  <p class="muted prose">Reports are unverified. They are never sent to the MTA and never mixed with MTA outage counts.</p>
 
   <h3>Deployment</h3>
-  <ul>
+  <ul class="prose">
     <li><strong>Files:</strong> <code>api.py</code>, <code>nyc-access.html</code>, <code>about.html</code> and <code>demo_urban.mp4</code> in one folder. The backend serves the app at <code>/</code> and this page at <code>/about.html</code>.</li>
     <li><strong>Run:</strong> <code>python api.py</code> starts the server on port 8084.</li>
-    <li><strong>Needs:</strong> Python 3.9 or later with <code>starlette</code> and <code>uvicorn</code>. Everything else is built into Python.</li>
-    <li><strong>Storage:</strong> <code>reports.db</code> is created next to <code>api.py</code> the first time it runs.</li>
+    <li><strong>Needs:</strong> Python 3.9+ with <code>starlette</code> and <code>uvicorn</code>; everything else is built in.</li>
+    <li><strong>Storage:</strong> <code>reports.db</code> is created next to <code>api.py</code> on first run.</li>
     <li><strong>Health check:</strong> <code>/api/health</code> shows whether live data and the database are ready.</li>
   </ul>
 </section>
 
 <section id="api" aria-labelledby="api-title">
-  <h2 id="api-title">API reference</h2>
-  <p>Every endpoint returns JSON. Errors come back as <code>{"error": "…"}</code>. When a report fails validation, the response also lists which <code>fields</code> need fixing.</p>
+  <h2 class="stop" id="api-title"><span class="bullet c-brown" aria-hidden="true">7</span>API reference</h2>
+  <p class="prose">Every endpoint returns JSON. Errors come back as <code>{"error": "…"}</code>; when a report fails validation, the response also lists which <code>fields</code> need fixing.</p>
   <div class="table-scroll">
     <table>
       <thead><tr><th scope="col">Endpoint</th><th scope="col">Returns</th></tr></thead>
       <tbody>
-        <tr><td class="endpoint"><span class="method">GET</span> /api/app/summary</td><td>Everything the map, Compare and Trends pages need, rebuilt from live MTA records</td></tr>
-        <tr><td class="endpoint"><span class="method">GET</span> /api/app/stations/{id}</td><td>Monthly records for every elevator and escalator at one station</td></tr>
-        <tr><td class="endpoint"><span class="method">GET</span> /api/stations</td><td>Availability for each station. Filters: <code>borough</code>, <code>line</code>, <code>type</code>, <code>year</code>, <code>month</code></td></tr>
-        <tr><td class="endpoint"><span class="method">GET</span> /api/stations/{id}</td><td>One station’s equipment and monthly availability</td></tr>
-        <tr><td class="endpoint"><span class="method">GET</span> /api/equipment/{code}</td><td>Full monthly history for one unit, e.g. EL229</td></tr>
-        <tr><td class="endpoint"><span class="method">GET</span> /api/search?q=</td><td>Stations whose name or line matches</td></tr>
-        <tr><td class="endpoint"><span class="method">GET</span> /api/meta</td><td>Months, years, boroughs, lines and equipment types for the filters</td></tr>
-        <tr><td class="endpoint"><span class="method">GET</span> /api/reports</td><td>Community reports, newest first. Optional: <code>station</code>, <code>limit</code></td></tr>
-        <tr><td class="endpoint"><span class="method">POST</span> /api/reports</td><td>Submit a report: JSON body plus an <code>X-Owner-Token</code> header</td></tr>
-        <tr><td class="endpoint"><span class="method">PUT</span> /api/reports/{id}</td><td>Change your own report, e.g. just its status</td></tr>
-        <tr><td class="endpoint"><span class="method">DELETE</span> /api/reports/{id}</td><td>Delete your own report</td></tr>
-        <tr><td class="endpoint"><span class="method">GET</span> /api/health</td><td>Server status, data freshness and database state</td></tr>
+        <tr><td class="endpoint"><span class="method">GET</span>/api/app/summary</td><td>Everything the map, Compare and Trends pages need, rebuilt from live MTA records</td></tr>
+        <tr><td class="endpoint"><span class="method">GET</span>/api/app/stations/{id}</td><td>Monthly records for every elevator and escalator at one station</td></tr>
+        <tr><td class="endpoint"><span class="method">GET</span>/api/stations</td><td>Availability for each station. Filters: <code>borough</code>, <code>line</code>, <code>type</code>, <code>year</code>, <code>month</code></td></tr>
+        <tr><td class="endpoint"><span class="method">GET</span>/api/stations/{id}</td><td>One station’s equipment and monthly availability</td></tr>
+        <tr><td class="endpoint"><span class="method">GET</span>/api/equipment/{code}</td><td>Full monthly history for one unit, e.g. EL229</td></tr>
+        <tr><td class="endpoint"><span class="method">GET</span>/api/search?q=</td><td>Stations whose name or line matches</td></tr>
+        <tr><td class="endpoint"><span class="method">GET</span>/api/meta</td><td>Months, years, boroughs, lines and equipment types for the filters</td></tr>
+        <tr><td class="endpoint"><span class="method">GET</span>/api/reports</td><td>Community reports, newest first. Optional: <code>station</code>, <code>limit</code></td></tr>
+        <tr><td class="endpoint"><span class="method post">POST</span>/api/reports</td><td>Submit a report: JSON body plus an <code>X-Owner-Token</code> header</td></tr>
+        <tr><td class="endpoint"><span class="method put">PUT</span>/api/reports/{id}</td><td>Change your own report, e.g. just its status</td></tr>
+        <tr><td class="endpoint"><span class="method del">DELETE</span>/api/reports/{id}</td><td>Delete your own report</td></tr>
+        <tr><td class="endpoint"><span class="method">GET</span>/api/health</td><td>Server status, data freshness and database state</td></tr>
       </tbody>
     </table>
   </div>
 </section>
 
 <section id="prompts" aria-labelledby="prompts-title">
-  <h2 id="prompts-title">Prompt spec</h2>
-  <p>We built NYC Access with an AI coding assistant. These prompts describe each part precisely enough to rebuild it, including the data, the rules and how to check the result.</p>
+  <h2 class="stop" id="prompts-title"><span class="bullet c-lime" aria-hidden="true">8</span>Prompt spec</h2>
+  <p class="prose">We built NYC Access with an AI coding assistant. These prompts describe each part precisely enough to rebuild it: the data, the rules and how to check the result.</p>
 
-<details open>
-<summary>Prompt 1: Front end (nyc-access.html)</summary>
+<details class="prompt" open>
+<summary><span class="bullet sm c-blue" aria-hidden="true">F</span>Prompt 1 · Front end (nyc-access.html)</summary>
 <pre>Build a single-file web app, "NYC Access", that explores the reliability of
 NYC subway elevators and escalators from MTA open data (rc78-7x78) joined to
 MTA Subway Stations (39hk-dx4f).
@@ -393,8 +487,8 @@ Done when: numbers match the backend and every page works with the
 backend stopped.</pre>
 </details>
 
-<details>
-<summary>Prompt 2: Backend (api.py)</summary>
+<details class="prompt">
+<summary><span class="bullet sm c-green" aria-hidden="true">B</span>Prompt 2 · Backend (api.py)</summary>
 <pre>Write a single-file Python web app (Starlette + uvicorn, otherwise only the
 standard library) that serves nyc-access.html at / and about.html at
 /about.html, and a JSON API.
@@ -415,33 +509,35 @@ Return JSON errors with 400/403/404/422/429/502. Allow CORS, gzip responses.
 Done when: the live summary matches the offline snapshot record for record.</pre>
 </details>
 
-<details>
-<summary>Prompt 3: About page (about.html)</summary>
+<details class="prompt">
+<summary><span class="bullet sm c-purple" aria-hidden="true">P</span>Prompt 3 · About page (about.html)</summary>
 <pre>Write one static HTML page (inline CSS and a little JS, no libraries) about
-NYC Access. Put the team introduction first: members, the agentic and
-specification teams, and the testing team. Then: app demo video; the data;
-how availability is calculated, with an interactive sample month; dataset
-fields; how NYC Access works (parts, the three lifecycle stages, report
-fields, deployment); API reference; this prompt spec; sources and FAQ.
+NYC Access, styled after NYC subway signage: a black station-sign header
+with white Helvetica-style type, colored route bullets for section
+numbers, a strip-map table of contents, countdown-clock style key numbers,
+and a vertical route diagram for the data lifecycle.
 
-Prioritize legibility over decoration: body text at least 16px, all text
-at least 4.5:1 contrast, plain headings and tables, no hero art, no
-all-caps labels, no decorative symbols, no cards inside cards. Say
-clearly that the records are monthly history, not live status, and that
-NYC Access is not an official MTA site. Works at 375px wide and with a
-keyboard.</pre>
+Order: the team first (members, agentic and specification approaches,
+testing team), then the demo video, the data, how availability is
+calculated (with an interactive sample month), dataset fields, how NYC
+Access works (parts, lifecycle, report fields, deployment), API reference,
+this prompt spec, and sources.
+
+Legibility over decoration: body text 16-17px, nothing under 15px, all
+text at 4.5:1 contrast or better, no cards inside cards. Say that the
+records are monthly history, not live status, and that NYC Access is not
+an official MTA site. Works at 375px wide and with a keyboard.</pre>
 </details>
 </section>
 
 <section id="resources" aria-labelledby="resources-title">
-  <h2 id="resources-title">Sources and questions</h2>
-  <ul>
+  <h2 class="stop" id="resources-title"><span class="bullet c-gray" aria-hidden="true">9</span>Sources and questions</h2>
+  <ul class="sources prose">
     <li><a href="https://data.ny.gov/Transportation/MTA-NYCT-Subway-Elevator-and-Escalator-Availabilit/rc78-7x78/about_data">Elevator and escalator dataset on NY Open Data</a> (overview and data dictionary)</li>
     <li><a href="https://data.ny.gov/api/views/rc78-7x78/rows.csv?accessType=DOWNLOAD">Download the dataset as CSV</a></li>
     <li>Public API: <code>https://data.ny.gov/resource/rc78-7x78.json</code></li>
     <li><a href="https://data.ny.gov/d/39hk-dx4f">MTA Subway Stations dataset</a></li>
   </ul>
-
   <details>
     <summary>Is this live elevator status?</summary>
     <p>No. These are monthly records. For current outages, see the <a href="https://www.mta.info/elevator-escalator-status">MTA elevator and escalator status page</a>.</p>
