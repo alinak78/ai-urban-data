@@ -850,8 +850,9 @@ def _clean_report(body, partial):
         else:
             try:
                 t = datetime.strptime(obs, "%Y-%m-%dT%H:%M")
-                # local time without a zone: allow for any US time zone
-                if t > datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(hours=1):
+                # observed_at is the rider's local time with no zone, so allow
+                # for the furthest-ahead time zone (UTC+14)
+                if t > datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(hours=14, minutes=5):
                     errors["observedAt"] = "The date can't be in the future."
                 elif t.year < 2015:
                     errors["observedAt"] = "Enter a date from 2015 onward."
