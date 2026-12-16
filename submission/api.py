@@ -43,7 +43,7 @@ from starlette.middleware import Middleware
 from starlette.middleware.cors import CORSMiddleware
 from starlette.middleware.gzip import GZipMiddleware
 from starlette.responses import FileResponse, HTMLResponse, JSONResponse, Response
-from starlette.routing import Route
+from starlette.routing import Mount, Route
 
 GROUP = "04"
 HERE = Path(__file__).resolve().parent
@@ -1008,7 +1008,10 @@ middleware = [
     Middleware(GZipMiddleware, minimum_size=1000),
 ]
 
-app = Starlette(debug=False, routes=routes, middleware=middleware, lifespan=lifespan)
+# The course server forwards https://aiforurbandata.com/04/api/... to this app
+# with the full path, so serve every route under /04 as well as at the root.
+app = Starlette(debug=False, routes=routes + [Mount(f"/{GROUP}", routes=list(routes))],
+                middleware=middleware, lifespan=lifespan)
 
 if __name__ == "__main__":
     uvicorn.run("api:app", host="127.0.0.1", port=8084, reload=False, workers=1)
